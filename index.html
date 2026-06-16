@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carla, Shane & Rowan Meal Prep</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Carla, Shane & Rowan Meal Prep</h1>
+
+  <!-- SEARCH + FILTERS -->
+  <div id="searchFilterBar">
+    <input id="searchInput" placeholder="Search recipes...">
+    <button id="filterToggle">Filters ▼</button>
+  </div>
+
+  <div id="filterPanel" class="hidden">
+    <select id="filterCategory1">
+      <option value="">Choose one…</option>
+      <option>Pasta</option>
+      <option>Potatoes</option>
+      <option>Rice</option>
+      <option>Rowan</option>
+      <option>Salad</option>
+      <option>Wraps</option>
+    </select>
+
+    <select id="filterCategory2">
+      <option value="">Choose one…</option>
+      <option>Beef</option>
+      <option>Chicken</option>
+      <option>Fish</option>
+      <option>Lamb</option>
+      <option>Pork</option>
+      <option>Sausage/Bacon</option>
+      <option>Turkey</option>
+      <option>Veggie</option>
+    </select>
+  </div>
+
+  <h2>Add a Recipe</h2>
+
+  <input id="recipeTitle" placeholder="Recipe name...">
+
+  <select id="recipeCategory1">
+    <option value="">Choose one…</option>
+    <option>Pasta</option>
+    <option>Potatoes</option>
+    <option>Rice</option>
+    <option>Rowan</option>
+    <option>Salad</option>
+    <option>Wraps</option>
+  </select>
+
+  <select id="recipeCategory2">
+    <option value="">Choose one…</option>
+    <option>Beef</option>
+    <option>Chicken</option>
+    <option>Fish</option>
+    <option>Lamb</option>
+    <option>Pork</option>
+    <option>Sausage/Bacon</option>
+    <option>Turkey</option>
+    <option>Veggie</option>
+  </select>
+
+  <input type="file" id="recipeImage" accept="image/*">
+
+  <textarea id="recipeIngredients" placeholder="Ingredients (one per line)..."></textarea>
+
+  <textarea id="recipeSteps" placeholder="Steps (one per line)..."></textarea>
+
+  <button onclick="addRecipe()">Add Recipe</button>
+
+  <h2>Random Meal Idea</h2>
+  <button onclick="randomMeal()">Give Me a Random Meal</button>
+
+  <h2>Weekly Meal Planner</h2>
+
+  <div id="plannerGrid">
+    <div class="day" data-day="Monday">Monday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+    <div class="day" data-day="Tuesday">Tuesday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+    <div class="day" data-day="Wednesday">Wednesday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+    <div class="day" data-day="Thursday">Thursday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+    <div class="day" data-day="Friday">Friday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+    <div class="day" data-day="Saturday">Saturday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+    <div class="day" data-day="Sunday">Sunday <span class="clear-day">❌</span><div class="dropzone"></div></div>
+  </div>
+
+  <h2>Shopping List</h2>
+  <button onclick="generateShoppingList()">Generate Shopping List</button>
+  <button onclick="clearShoppingList()" class="delete-shopping-list">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="red">
+      <path d="M3 6h18v2H3V6zm2 3h14l-1.5 12.5c-.1.8-.8 1.5-1.6 1.5H8.1c-.8 0-1.5-.7-1.6-1.5L5 9zm5 2v9h2v-9H8zm4 0v9h2v-9h-2zM9 4V2h6v2h5v2H4V4h5z"/>
+    </svg>
+    Clear Shopping List
+  </button>
+
+  <div id="shoppingListPanel" class="shopping-panel"></div>
+
+  <h2>Recipes</h2>
+  <div id="recipeList"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
